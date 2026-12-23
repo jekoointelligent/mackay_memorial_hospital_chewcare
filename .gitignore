@@ -6,3 +6,6 @@ node_modules
 *.log
 npm-debug.log*
 .DS_Store
+
+# 環境設定檔只留在本機
+.env.*

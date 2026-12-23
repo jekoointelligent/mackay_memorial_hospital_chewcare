@@ -5,8 +5,9 @@ import { supabaseAdmin } from "../../lib/supabase";
 import { audit } from "../../lib/helpers";
 import { getFrontendSession } from "../../lib/session";
 import { recalcCourseProgressForUser } from "../../lib/progress";
+import { withMonitoring } from "../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   try {
     // 優先採用一般使用者 session；若此瀏覽器沒有登入一般使用者，才退回管理員（前台預覽）
     const sess = getFrontendSession(req);
@@ -86,3 +87,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: `伺服器例外：${e.message}` });
   }
 }
+
+export default withMonitoring(handler);

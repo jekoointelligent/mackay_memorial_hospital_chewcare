@@ -2,8 +2,9 @@
 // 後台使用者管理：列表(搜尋) / 新增 / 編輯 / 停用啟用 / 改序號 / 重設序號 / 刪除
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin, audit, normalizePhone, isValidTwMobile } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const sess = requireAdmin(req, res);
   if (!sess) return;
 
@@ -93,3 +94,5 @@ export default async function handler(req, res) {
 
   return res.status(405).json({ error: "Method not allowed" });
 }
+
+export default withMonitoring(handler);

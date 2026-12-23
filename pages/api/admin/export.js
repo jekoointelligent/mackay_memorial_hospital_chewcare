@@ -2,6 +2,7 @@
 // 匯出 CSV：type=users | progress。回傳 text/csv，前端觸發下載。
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin, audit } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
 function toCsv(headers, rows) {
   const esc = (v) => {
@@ -13,7 +14,7 @@ function toCsv(headers, rows) {
   return "\uFEFF" + lines.join("\n");   // BOM 讓 Excel 正確顯示中文
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const sess = requireAdmin(req, res);
   if (!sess) return;
   const type = req.query.type || "users";
@@ -58,3 +59,5 @@ export default async function handler(req, res) {
 
   return res.status(400).json({ error: "未知的匯出類型" });
 }
+
+export default withMonitoring(handler);

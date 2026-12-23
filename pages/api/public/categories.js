@@ -1,7 +1,8 @@
 // pages/api/public/categories.js — 取得啟用中的課程分類（前台用）
 import { supabaseAdmin } from "../../../lib/supabase";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   try {
     const { data, error } = await supabaseAdmin
@@ -16,3 +17,5 @@ export default async function handler(req, res) {
     return res.json({ categories: [] });
   }
 }
+
+export default withMonitoring(handler);

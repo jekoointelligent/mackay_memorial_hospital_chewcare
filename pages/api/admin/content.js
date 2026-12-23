@@ -3,6 +3,7 @@ import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin, audit } from "../../../lib/helpers";
 import { getAdminName } from "../../../lib/guard";
 import { resetUnitProgress } from "../../../lib/progress";
+import { withMonitoring } from "../../../lib/monitoring";
 
 // 判斷單元內容來源是否「真的」改變：只比對實際指向內容本體的欄位（video_url /
 // storage_key），適用影片單元，也適用「互動網頁（HTML）」單元 —— 換一份 HTML 素材
@@ -27,7 +28,7 @@ function isMissingColumn(err) {
   return err && (err.code === "42703" || String(err.message || "").includes("does not exist"));
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   try {
     const sess = requireAdmin(req, res);
     if (!sess) return;
@@ -250,3 +251,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: `伺服器例外：${e.message}` });
   }
 }
+
+export default withMonitoring(handler);

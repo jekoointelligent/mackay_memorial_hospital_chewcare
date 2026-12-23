@@ -4,8 +4,9 @@
 // 後端逐筆驗證、標準化、寫入；回報成功/略過/失敗統計。
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin, audit, normalizePhone, isValidTwMobile } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const sess = requireAdmin(req, res);
   if (!sess) return;
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
@@ -54,3 +55,5 @@ export default async function handler(req, res) {
   await audit({ actorType: "admin", actorId: sess.id, action: "批次匯入使用者", target: `成功 ${inserted}、略過 ${skipped}、錯誤 ${errors.length}`, req });
   return res.json({ inserted, skipped, errorCount: errors.length, errors: errors.slice(0, 20) });
 }
+
+export default withMonitoring(handler);

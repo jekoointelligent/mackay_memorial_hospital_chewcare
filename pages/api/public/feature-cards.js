@@ -1,7 +1,8 @@
 // pages/api/public/feature-cards.js — 前台：取得已上架首頁卡片
 import { supabaseAdmin } from "../../../lib/supabase";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   try {
     const { data, error } = await supabaseAdmin
@@ -20,3 +21,5 @@ export default async function handler(req, res) {
     return res.json({ cards: [] });
   }
 }
+
+export default withMonitoring(handler);

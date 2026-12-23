@@ -4,8 +4,9 @@
 // type: "video" | "material" | "banner" | "home-card"（預設 "video"）
 import { getR2Config, makeR2Key, guessMime, createPresignedPut } from "../../../lib/r2";
 import { requireAdmin } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const sess = requireAdmin(req, res);
   if (!sess) return;
@@ -37,3 +38,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: msg });
   }
 }
+
+export default withMonitoring(handler);

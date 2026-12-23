@@ -1,8 +1,9 @@
 // pages/api/admin/upload-url.js — 產生 Supabase Storage 上傳簽章 URL
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin } from "../../../lib/guard";
+import { withMonitoring } from "../../../lib/monitoring";
 const BUCKET = "videos";
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const filename = String(req.body?.filename || "").replace(/[^\w.\-]/g, "_");
@@ -13,3 +14,5 @@ export default async function handler(req, res) {
   const { data: pub } = supabaseAdmin.storage.from(BUCKET).getPublicUrl(path);
   return res.json({ uploadUrl: data.signedUrl, publicUrl: pub.publicUrl });
 }
+
+export default withMonitoring(handler);

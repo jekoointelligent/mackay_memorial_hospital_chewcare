@@ -1,6 +1,7 @@
 // pages/api/admin/quiz.js — 後台測驗題目 CRUD（answer/explanation 僅後台可見）
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin, audit } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
 function dbErr(label, error, payload) {
   console.error(`[quiz ${label}] code=${error?.code} msg=${error?.message} details=${error?.details} hint=${error?.hint}`);
@@ -11,7 +12,7 @@ function dbErr(label, error, payload) {
 // 若要依建立順序排序，請先執行 migration_v4_fix_quiz_units.sql
 const hasCreatedAt = false;
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   try {
     const sess = requireAdmin(req, res);
     if (!sess) return;
@@ -125,3 +126,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: `伺服器例外：${e.message}` });
   }
 }
+
+export default withMonitoring(handler);

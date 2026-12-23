@@ -2,8 +2,9 @@
 // 管理員亦可讀取（預覽用），但正解仍不回傳
 import { supabaseAdmin } from "../../lib/supabase";
 import { getFrontendSession } from "../../lib/session";
+import { withMonitoring } from "../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const sess = getFrontendSession(req);
   if (!sess) return res.status(401).json({ error: "請先登入" });
   const { courseId, unitId } = req.query;
@@ -29,3 +30,5 @@ export default async function handler(req, res) {
     .eq("course_id", courseId).order("sort_order");
   return res.json({ questions: data || [] });
 }
+
+export default withMonitoring(handler);

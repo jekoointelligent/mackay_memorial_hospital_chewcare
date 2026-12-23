@@ -7,8 +7,9 @@ import { supabaseAdmin } from "../../../lib/supabase";
 import { createToken, sessionCookie } from "../../../lib/session";
 import { rateLimit } from "../../../lib/rateLimit";
 import { audit, reqMeta } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const { ip } = reqMeta(req);
   if (!rateLimit(`adminlogin:${ip}`, { max: 5, windowMs: 60_000 }).ok)
@@ -47,3 +48,5 @@ export default async function handler(req, res) {
   res.setHeader("Set-Cookie", sessionCookie(createToken({ id: admin.id, actorType: "admin" }), "admin"));
   return res.json({ admin: { id: admin.id, name: admin.name } });
 }
+
+export default withMonitoring(handler);

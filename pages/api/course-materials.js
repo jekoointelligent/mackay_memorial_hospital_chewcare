@@ -2,8 +2,9 @@
 import { supabaseAdmin } from "../../lib/supabase";
 import { audit } from "../../lib/helpers";
 import { getUserSession } from "../../lib/session";
+import { withMonitoring } from "../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   const { courseId, unitId } = req.query;
   if (!courseId) return res.status(400).json({ error: "缺少 courseId" });
@@ -40,3 +41,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: `伺服器例外：${e.message}` });
   }
 }
+
+export default withMonitoring(handler);

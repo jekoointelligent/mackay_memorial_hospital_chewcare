@@ -1,8 +1,9 @@
 // pages/api/courses.js — 課程列表（含單元）；若已登入附上該用戶進度
 import { supabaseAdmin } from "../../lib/supabase";
 import { getUserSession } from "../../lib/session";
+import { withMonitoring } from "../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const { data: courses } = await supabaseAdmin
     .from("courses").select("*").eq("published", true).order("sort_order");
   const { data: units } = await supabaseAdmin.from("units").select("*").order("sort_order");
@@ -40,3 +41,5 @@ export default async function handler(req, res) {
   });
   return res.json({ courses: result });
 }
+
+export default withMonitoring(handler);

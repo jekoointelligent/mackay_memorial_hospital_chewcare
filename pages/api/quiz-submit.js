@@ -5,10 +5,11 @@ import { supabaseAdmin } from "../../lib/supabase";
 import { audit } from "../../lib/helpers";
 import { getFrontendSession } from "../../lib/session";
 import { recalcCourseProgressForUser } from "../../lib/progress";
+import { withMonitoring } from "../../lib/monitoring";
 
 const PASS = 60;
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   // 優先採用一般使用者 session；若此瀏覽器沒有登入一般使用者，才退回管理員（前台預覽）
   const sess = getFrontendSession(req);
@@ -86,3 +87,5 @@ export default async function handler(req, res) {
   await audit({ actorType: "user", actorId: sess.id, action: "提交測驗", target: `課程 ${courseId}${unitId ? ` 單元 ${unitId}` : ""}（${score} 分，${passed ? "通過" : "未通過"}）`, req });
   return res.json({ score, passed, correct, total: qs.length, review });
 }
+
+export default withMonitoring(handler);

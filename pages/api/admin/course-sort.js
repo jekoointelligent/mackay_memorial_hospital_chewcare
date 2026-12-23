@@ -2,8 +2,9 @@
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin, audit } from "../../../lib/helpers";
 import { getAdminName } from "../../../lib/guard";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   try {
     const sess = requireAdmin(req, res);
@@ -35,3 +36,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: `伺服器例外：${e.message}` });
   }
 }
+
+export default withMonitoring(handler);

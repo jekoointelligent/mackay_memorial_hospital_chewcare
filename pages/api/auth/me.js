@@ -4,8 +4,9 @@
 // 不要用這支端點，避免 user_session 被誤當成管理員身分。
 import { supabaseAdmin } from "../../../lib/supabase";
 import { getFrontendSession } from "../../../lib/session";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const sess = getFrontendSession(req);
   if (!sess) return res.status(401).json({ user: null });
   if (sess.actorType === "admin") {
@@ -17,3 +18,5 @@ export default async function handler(req, res) {
   if (!u || u.status !== "active") return res.json({ user: null });
   return res.json({ user: { id: u.id, name: u.name, role: "user", actorType: "user" } });
 }
+
+export default withMonitoring(handler);

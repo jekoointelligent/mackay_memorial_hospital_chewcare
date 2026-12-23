@@ -1,8 +1,9 @@
 // pages/api/admin/tags.js — 取得所有已使用的使用者標籤（autocomplete 用）
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
   try {
@@ -19,3 +20,5 @@ export default async function handler(req, res) {
     return res.json({ tags: [] });
   }
 }
+
+export default withMonitoring(handler);

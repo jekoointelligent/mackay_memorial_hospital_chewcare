@@ -1,7 +1,8 @@
 // pages/api/admin/r2-status.js — 檢查 R2 設定是否完整（不回傳 secret）
 import { requireAdmin } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const sess = requireAdmin(req, res);
   if (!sess) return;
   if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
@@ -17,3 +18,5 @@ export default async function handler(req, res) {
     publicBase: process.env.R2_PUBLIC_BASE_URL || null,
   });
 }
+
+export default withMonitoring(handler);

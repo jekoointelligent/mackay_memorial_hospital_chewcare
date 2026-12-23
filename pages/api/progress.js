@@ -2,8 +2,9 @@
 // POST：標記單元看完。body: { courseId, unitId, courseTitle, unitTitle }
 import { supabaseAdmin } from "../../lib/supabase";
 import { requireUser, audit } from "../../lib/helpers";
+import { withMonitoring } from "../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const sess = requireUser(req, res);
   if (!sess) return;
@@ -36,3 +37,5 @@ export default async function handler(req, res) {
   await audit({ actorType: "user", actorId: sess.id, action: "觀看單元", target: `${courseTitle || ""} · ${unitTitle || ""}`, req });
   return res.json({ ok: true, pct });
 }
+
+export default withMonitoring(handler);

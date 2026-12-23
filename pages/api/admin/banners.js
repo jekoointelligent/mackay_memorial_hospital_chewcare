@@ -1,8 +1,9 @@
 ﻿// pages/api/admin/banners.js — 後台首頁 Banner CRUD
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin, audit } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   try {
     const sess = requireAdmin(req, res);
     if (!sess) return;
@@ -61,3 +62,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: `伺服器例外：${e.message}` });
   }
 }
+
+export default withMonitoring(handler);

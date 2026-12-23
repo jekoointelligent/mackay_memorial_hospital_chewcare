@@ -1,8 +1,9 @@
 // pages/api/admin/overview.js — 後台儀表板統計 + 進度明細 + 日誌
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
 
   const { data: users } = await supabaseAdmin.from("users").select("id, name, login_code, status, last_login_at");
@@ -52,3 +53,5 @@ export default async function handler(req, res) {
     })),
   });
 }
+
+export default withMonitoring(handler);

@@ -1,13 +1,14 @@
 // pages/api/admin/groups.js — 分類 CRUD（含 user_count）
 import { supabaseAdmin } from "../../../lib/supabase";
 import { requireAdmin, audit } from "../../../lib/helpers";
+import { withMonitoring } from "../../../lib/monitoring";
 
 // true if the Supabase error is "column does not exist" (migration not yet run)
 function isMissingColumn(err) {
   return err && (err.code === "42703" || String(err.message || "").includes("does not exist"));
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const sess = requireAdmin(req, res);
   if (!sess) return;
 
@@ -80,3 +81,5 @@ export default async function handler(req, res) {
 
   return res.status(405).json({ error: "Method not allowed" });
 }
+
+export default withMonitoring(handler);

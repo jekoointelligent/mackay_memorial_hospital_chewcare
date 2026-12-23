@@ -2,8 +2,9 @@
 // 教材上傳 presigned URL：已改為 Cloudflare R2（Supabase Storage 已棄用）
 import { getR2Config, makeR2Key, guessMime, createPresignedPut } from "../../../lib/r2";
 import { requireAdmin } from "../../../lib/guard";
+import { withMonitoring } from "../../../lib/monitoring";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (!requireAdmin(req, res)) return;
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -41,3 +42,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: `R2 上傳準備失敗：${e.message}` });
   }
 }
+
+export default withMonitoring(handler);

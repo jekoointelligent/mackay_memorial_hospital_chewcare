@@ -4,13 +4,14 @@ import { requireAdmin, audit } from "../../../lib/helpers";
 import { getAdminName } from "../../../lib/guard";
 import { deleteR2Object } from "../../../lib/r2";
 import { isHtmlMaterial } from "../../../lib/materialType";
+import { withMonitoring } from "../../../lib/monitoring";
 
 function dbErr(label, error, payload) {
   console.error(`[materials ${label}] code=${error?.code} msg=${error?.message} details=${error?.details} hint=${error?.hint}`);
   if (payload) console.error(`[materials ${label}] payload=`, JSON.stringify(payload));
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   try {
     const sess = requireAdmin(req, res);
     if (!sess) return;
@@ -143,3 +144,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: `伺服器例外：${e.message}` });
   }
 }
+
+export default withMonitoring(handler);

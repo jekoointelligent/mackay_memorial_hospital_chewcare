@@ -589,11 +589,30 @@ R2_PUBLIC_BASE_URL=
 
 ---
 
+### 錯誤追蹤與維運通知(選填)
+
+```env
+SENTRY_DSN=                      # 以下皆選填:沒設定就不回報
+SENTRY_ORG=
+SENTRY_PROJECT=
+OPS_LINE_CHANNEL_ACCESS_TOKEN=
+OPS_LINE_ADMIN_USER_ID=
+OPS_ALERT_SYSTEM_NAME=咀嚼照護衛教平台
+R2_ALERT_GB=7
+```
+
+- 伺服器 API、資料庫請求與瀏覽器錯誤回報到 Sentry,並發 LINE。送出前遮蔽個資與密鑰。程式:`lib/monitoring.js`、`lib/scrub.js`、`lib/clientErrors.js`、`pages/api/client-error.js`。
+- 目前與另一系統共用 Sentry 專案,以 `system:"咀嚼照護衛教平台"` 篩選。
+- R2 bucket 用量超過 `R2_ALERT_GB`(預設 7)時發 LINE:有 API 請求時檢查,最多每 10 分鐘一次,超過期間每 24 小時提醒一次。通知時間記在 bucket 的 `_ops/r2-usage-alert`。程式:`lib/r2Usage.js`。
+- 設計:`docs/plans/`。
+
+---
+
 ## 18. 本機開發
 
 ```bash
 npm install
-cp .env.example .env.local
+# 建立 .env.local,變數清單見「17. 環境變數」
 npm run dev
 ```
 
@@ -772,7 +791,7 @@ chewcare/
 ├─ render.yaml
 ├─ next.config.js
 ├─ fix-readlink.cjs
-└─ .env.example
+└─ .env.local（只在本機，不提交）
 ```
 
 ---

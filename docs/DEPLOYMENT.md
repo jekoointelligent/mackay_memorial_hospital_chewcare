@@ -10,7 +10,7 @@
 - [ ] Cloudflare R2 bucket 已建立（見 [R2_SETUP.md](R2_SETUP.md)）
 - [ ] R2 Public URL 或 custom domain 已設定
 - [ ] R2 CORS 已設定
-- [ ] `.env.example` 所有變數均已備齊真實值
+- [ ] 下方「設定環境變數」的值均已備齊
 
 ---
 
@@ -49,6 +49,10 @@
 | `R2_BUCKET_NAME` | R2 bucket 名稱 |
 | `R2_PUBLIC_BASE_URL` | R2 公開播放 URL |
 | `NODE_VERSION` | `20`（建議指定，避免版本不穩）|
+| `SENTRY_DSN`、`SENTRY_ORG`、`SENTRY_PROJECT` | 選填,錯誤追蹤 |
+| `OPS_LINE_CHANNEL_ACCESS_TOKEN`、`OPS_LINE_ADMIN_USER_ID` | 選填,維運 LINE 通知 |
+| `OPS_ALERT_SYSTEM_NAME` | 選填,通知訊息中的系統名稱 |
+| `R2_ALERT_GB` | 選填,R2 用量通知門檻,預設 7 |
 
 > **注意**：`SUPABASE_SERVICE_ROLE_KEY` 與 `R2_SECRET_ACCESS_KEY` 是機密，Render Environment Variables 預設為加密儲存，不會顯示在 logs 中。
 
@@ -95,6 +99,8 @@ Render 預設會在 `git push` 到主要分支時自動重新部署。
 ## 六、自訂網域（選用）
 
 在 Render 服務頁面 → **Settings → Custom Domains** 輸入你的網域，依指示設定 DNS。
+
+使用 GoDaddy 子網域時,新增一筆 CNAME(名稱為子網域,例如 `mmhc`;值為服務的 `onrender.com` 網址),並在 Render 加入同一網域後按 Verify。
 
 設定自訂網域後，記得更新：
 - R2 CORS 的 `AllowedOrigins` 加入正式網域

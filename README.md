@@ -52,7 +52,7 @@
 
 ```bash
 npm install
-cp .env.example .env.local   # 填入你的值
+# 建立 .env.local,變數清單見下方「環境變數」
 npm run dev
 ```
 
@@ -62,7 +62,7 @@ npm run dev
 
 ## 環境變數
 
-複製 `.env.example` 為 `.env.local` 並填入真實值：
+在專案根目錄建立 `.env.local` 並填入真實值(`.env` 相關檔案只留在本機,不提交到 GitHub)：
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=
@@ -79,6 +79,14 @@ R2_ACCESS_KEY_ID=
 R2_SECRET_ACCESS_KEY=            # 僅後端使用，絕不可放前端
 R2_BUCKET_NAME=
 R2_PUBLIC_BASE_URL=
+
+SENTRY_DSN=                      # 以下皆選填:沒設定就不回報
+SENTRY_ORG=
+SENTRY_PROJECT=
+OPS_LINE_CHANNEL_ACCESS_TOKEN=
+OPS_LINE_ADMIN_USER_ID=
+OPS_ALERT_SYSTEM_NAME=咀嚼照護衛教平台
+R2_ALERT_GB=7
 ```
 
 > `SESSION_SECRET` 產生方式：

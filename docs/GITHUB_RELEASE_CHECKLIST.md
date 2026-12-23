@@ -15,7 +15,7 @@
 ## 二、安全性（最重要）
 
 - [ ] `.env.local` **不在** git 追蹤中（執行 `git status` 確認）
-- [ ] `.env.example` 裡所有值都是 **佔位符**，沒有真實 key
+- [ ] 沒有任何 `.env` 相關檔案被提交(`git ls-files` 確認)
 - [ ] `SUPABASE_SERVICE_ROLE_KEY` 未出現在任何 `NEXT_PUBLIC_` 變數
 - [ ] `R2_SECRET_ACCESS_KEY` 未出現在任何 `NEXT_PUBLIC_` 變數
 - [ ] `lib/supabase.js` 中 `supabaseAdmin` 僅用 `SUPABASE_SERVICE_ROLE_KEY`（server-side only）
@@ -135,7 +135,7 @@ git commit -m "chore: prepare production docs and deployment setup"
 git clone https://github.com/你的帳號/你的repo.git
 cd 你的repo
 npm install
-cp .env.example .env.local  # 填入真實值
+# 建立 .env.local 並填入真實值(變數清單見 README.md)
 npm run build
 npm run start
 ```

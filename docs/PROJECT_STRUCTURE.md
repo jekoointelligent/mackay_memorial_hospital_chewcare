@@ -77,7 +77,7 @@ chewcare/
 │   ├── README.md                     # SQL 部署說明
 │   └── archive_migrations/           # 歷史 migration（v2~v13，僅供參考）
 │
-├── .env.example                      # 環境變數範本（不含真實值）
+├── .env.local                        # 本機環境變數（不提交）
 ├── .gitignore                        # 排除 .env.local、.next、node_modules 等
 ├── fix-readlink.cjs                  # Windows 環境 Next.js 相容修正
 ├── next.config.js                    # Next.js 設定
